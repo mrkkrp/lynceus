@@ -1,0 +1,25 @@
+# What each benchmark costs, as far as that does not depend on how
+# busy the machine is. Running the benchmarks checks it, and
+# running them with LYNCEUS_ACCEPT=1 writes it again.
+#
+# compiler    The compiler the benchmarks were built with, which what
+#             they allocate depends on.
+# processor   The processor the instructions were counted on, which
+#             how many there are depends on, or none.
+#
+# Every other line is a benchmark:
+#
+# group         The group of the benchmark.
+# allocated     The bytes it allocates.
+# instructions  The instructions it retires in user space, or - where
+#               they were not counted.
+# benchmark     The name of the benchmark.
+
+compiler ghc 9.14.1
+processor AMD Ryzen AI 9 HX 370 w/ Radeon 890M
+
+# group      allocated  instructions  benchmark
+list           1600064       3129834  accumulate
+list           2400096       2247882  reverse
+sort           4800432      10716901  ascending
+sort           2400464       9150412  descending
