@@ -35,7 +35,7 @@ import Data.Int (Int64)
 import Data.Word (Word64)
 import Foreign.C.Types (CInt (..))
 import GHC.Stats (RTSStats (..), getRTSStats)
-import System.Mem (performMajorGC)
+import System.Mem (getAllocationCounter, performMajorGC)
 
 -- | Work to measure.
 newtype Work = Work (IO (IO ()))
@@ -92,7 +92,7 @@ openCounter = do
 
 -- | What a piece of work cost.
 data Measurement = Measurement
-  { -- | The bytes it allocated.
+  { -- | The bytes the thread running it allocated.
     measuredAllocated :: !Word64,
     -- | The instructions it retired, where they were counted.
     measuredInstructions :: !(Maybe Word64),
@@ -135,13 +135,17 @@ measure counter runs (Work set) = do
       yield
       performMajorGC
       before <- getRTSStats
+      -- The thread's own counter takes every allocation as it happens,
+      -- while the RTS's total takes pinned ones a block at a time.
+      allowance <- getAllocationCounter
       started <- count
       work
       ended <- count
+      remaining <- getAllocationCounter
       performMajorGC
       after <- getRTSStats
       pure
-        ( allocated_bytes after - allocated_bytes before,
+        ( fromIntegral (allowance - remaining),
           (-) <$> ended <*> started,
           cpu_ns after - cpu_ns before
         )
