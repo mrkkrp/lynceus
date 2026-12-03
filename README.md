@@ -135,20 +135,6 @@ $ cabal bench --benchmark-options='--save /tmp/before'
 $ cabal bench --benchmark-options='--baseline /tmp/before'
 ```
 
-## Options
-
-```
---runs=N                   How many runs to measure after the one that warms up (default: 1)
---match=TEXT               Run only the benchmarks whose group or name holds TEXT
---tolerance=PERCENT        How far one benchmark may move from the record (default: 0.5)
---group-tolerance=PERCENT  How far the benchmarks of a group may move together (default: 0.05)
---save=FILE                Save the time and instructions of every benchmark to FILE
---baseline=FILE            Compare with what an earlier run saved to FILE
-```
-
-Accepting the benchmarks that `--match` selects updates only their lines of
-the record.
-
 ## Contribution
 
 Issues, bugs, and questions may be reported in [the GitHub issue tracker for
