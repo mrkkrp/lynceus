@@ -4,15 +4,14 @@
 * [What is checked](#what-is-checked)
 * [In CI](#in-ci)
 * [Comparing two versions](#comparing-two-versions)
-* [Options](#options)
 * [Contribution](#contribution)
 * [License](#license)
 
-Lynceus is a benchmarking library designed to reliably guard against
+Lynceus is a benchmarking library designed to reliably guard against the
 smallest performance regressions. It measures both allocations and
 instructions retired in user space. For the latter it relies on
-[perf_events], so that functionality is Linux-specific and will suit best
-developers on Linux.
+[perf_events], so that functionality is Linux-specific and suits developers
+on Linux best.
 
 When we measure time, a regression of a fraction of a percent cannot be told
 from noise however careful the statistics. What a piece of work allocates
@@ -96,9 +95,14 @@ that the diff shows only what moved.
 
 ## What is checked
 
-A run fails where a benchmark allocates or retires 0.5% (configurable) more
-or less than its record or where all the benchmarks of a group together
-deviate by 0.05% (configurable).
+A run fails where a benchmark allocates or retires 0.5% more or less than
+its record or where all the benchmarks of a group together deviate by 0.05%.
+Run the benchmark with `--help` to see the options that change these
+tolerances, or set other defaults in code with `defaultMainWith`.
+
+A run also fails on a benchmark that is not in the record, which the report
+marks `(new)`, and on one that is in the record but was not run, unless
+`--match` selected only some of them.
 
 What is allocated depends on the compiler, so it is included in the record,
 and the run fails if there is a mismatch. The instructions depend on the
@@ -124,11 +128,11 @@ the benchmarks on every change.
 
 ## Comparing two versions
 
-Time is neither recorded nor reported, but to compare two versions on a
-machine with a different processor from the one in the record, you can
-create a baseline explicitly and compare against that. This shows the time
-and the instructions of all the benchmarks together and the benchmarks that
-moved most:
+Time is not recorded or checked, but to compare two versions on a machine
+with a different processor from the one in the record, you can create a
+baseline explicitly and compare against that. This shows the time and the
+instructions of all the benchmarks together and the benchmarks that moved
+most:
 
 ```console
 $ cabal bench --benchmark-options='--save /tmp/before'
