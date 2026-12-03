@@ -33,7 +33,26 @@ flag dev
   default: False
   manual: True
 
+common shared
+  default-language: GHC2021
+  build-depends:
+    base >=4.15 && <5
+
+  ghc-options: -Wall
+
+  if flag(dev)
+    ghc-options:
+      -Werror
+      -Wredundant-constraints
+      -Wpartial-fields
+      -Wunused-packages
+      -haddock
+      -Winvalid-haddock
+  else
+    ghc-options: -O2
+
 library
+  import: shared
   exposed-modules:
     Lynceus
     Lynceus.Benchmark
@@ -44,39 +63,18 @@ library
 
   c-sources: cbits/counter.c
   hs-source-dirs: src
-  default-language: GHC2021
   build-depends:
-    base >=4.15 && <5,
     containers >=0.6.0.1 && <0.9,
     deepseq >=1.4 && <1.6,
     directory >=1.3 && <1.4,
     text >=2.1 && <2.2,
 
-  if flag(dev)
-    ghc-options:
-      -Wall
-      -Werror
-      -Wredundant-constraints
-      -Wpartial-fields
-      -Wunused-packages
-      -haddock
-      -Winvalid-haddock
-  else
-    ghc-options:
-      -O2
-      -Wall
-
 test-suite tests
+  import: shared
   type: exitcode-stdio-1.0
   main-is: Main.hs
   hs-source-dirs: tests
-  default-language: GHC2021
-  ghc-options:
-    -rtsopts
-    -with-rtsopts=-T
-
   build-depends:
-    base >=4.15 && <5,
     containers >=0.6.0.1 && <0.9,
     filepath >=1.4 && <1.6,
     hspec >=2 && <3,
@@ -84,43 +82,18 @@ test-suite tests
     temporary >=1.1 && <1.4,
     text >=2.1 && <2.2,
 
-  if flag(dev)
-    ghc-options:
-      -Wall
-      -Werror
-      -Wredundant-constraints
-      -Wpartial-fields
-      -Wunused-packages
-      -haddock
-      -Winvalid-haddock
-  else
-    ghc-options:
-      -O2
-      -Wall
+  ghc-options:
+    -rtsopts
+    -with-rtsopts=-T
 
 benchmark bench
+  import: shared
   type: exitcode-stdio-1.0
   main-is: Main.hs
   hs-source-dirs: bench
-  default-language: GHC2021
+  build-depends:
+    lynceus
+
   ghc-options:
     -rtsopts
     "-with-rtsopts=-A1g -O1g -C1000 -T"
-
-  build-depends:
-    base >=4.15 && <5,
-    lynceus,
-
-  if flag(dev)
-    ghc-options:
-      -Wall
-      -Werror
-      -Wredundant-constraints
-      -Wpartial-fields
-      -Wunused-packages
-      -haddock
-      -Winvalid-haddock
-  else
-    ghc-options:
-      -O2
-      -Wall
