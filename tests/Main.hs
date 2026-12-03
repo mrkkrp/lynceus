@@ -2,6 +2,7 @@
 
 module Main (main) where
 
+import Control.Exception (evaluate)
 import Data.Either (isLeft)
 import Data.IORef (modifyIORef', newIORef, readIORef)
 import Data.List (isInfixOf)
@@ -129,6 +130,15 @@ main = hspec $ do
       measuredAllocated lazy `shouldSatisfy` (< 16000)
       measuredAllocated strict `shouldSatisfy` (> 16000)
       measuredSpread strict `shouldBe` 0
+    it "runs a setup anew before every run and leaves it unmeasured" $ do
+      setups <- newIORef (0 :: Int)
+      let setup = do
+            modifyIORef' setups (+ 1)
+            _ <- evaluate (sum (reverse (enum 100000)))
+            pure (pure () :: IO ())
+      m <- measure Nothing 3 (withSetupWhnf setup nfIO)
+      readIORef setups `shouldReturn` 4
+      measuredAllocated m `shouldSatisfy` (< 16000)
   describe "run" $ do
     let loose = defaultOptions{optTolerance = 0.5, optGroupTolerance = 0.5}
         groups =

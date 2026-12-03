@@ -18,6 +18,7 @@ module Lynceus.Measure
     nfIO,
     whnfIO,
     withSetup,
+    withSetupWhnf,
 
     -- * Measurement
     Counter,
@@ -65,11 +66,17 @@ nfIO action = Work (pure (action >>= evaluate . rnf))
 whnfIO :: IO a -> Work
 whnfIO action = Work (pure (void (action >>= evaluate)))
 
--- | Give work what a setup prepares, evaluated to normal form and left out
--- of the measurement.
+-- | Run a preparatory step with its result evaluated to normal form and
+-- left out of the measurement.
 withSetup :: NFData a => IO a -> (a -> Work) -> Work
-withSetup setup work = Work $ do
-  prepared <- setup >>= evaluate . force
+withSetup setup = withSetupWhnf (setup >>= evaluate . force)
+
+-- | Run a preparatory step with its result evaluated to weak head normal
+-- form and left out of the measurement. This suits what has no normal form
+-- to evaluate to, such as mutable state, a handle, or the work itself.
+withSetupWhnf :: IO a -> (a -> Work) -> Work
+withSetupWhnf setup work = Work $ do
+  prepared <- setup >>= evaluate
   let Work set = work prepared
   set
 

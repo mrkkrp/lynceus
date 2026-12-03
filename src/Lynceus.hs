@@ -57,6 +57,7 @@ module Lynceus
     nfIO,
     whnfIO,
     withSetup,
+    withSetupWhnf,
   )
 where
 
