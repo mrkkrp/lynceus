@@ -87,9 +87,7 @@ parseRecord text =
 renderRecord :: Record -> Text
 renderRecord record =
   T.unlines $
-    [ "# What each benchmark costs, as far as that does not depend on how",
-      "# busy the machine is. Running the benchmarks checks it, and",
-      "# running them with LYNCEUS_ACCEPT=1 writes it again.",
+    [ "# The benchmark record. Run with LYNCEUS_ACCEPT=1 to overwrite.",
       "#",
       "# compiler    The compiler the benchmarks were built with, which what",
       "#             they allocate depends on.",
