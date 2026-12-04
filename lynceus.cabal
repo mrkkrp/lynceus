@@ -13,10 +13,10 @@ tested-with:
 homepage: https://github.com/mrkkrp/lynceus
 bug-reports: https://github.com/mrkkrp/lynceus/issues
 synopsis:
-  Deterministic benchmarks for catching tiny performance regressions
+  Benchmarking by allocations and instruction counts against a recorded baseline
 
 description:
-  Deterministic benchmarks for catching tiny performance regressions.
+  Benchmarking by allocations and instruction counts against a recorded baseline.
 
 category: Benchmarking, Performance
 build-type: Simple
