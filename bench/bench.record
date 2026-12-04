@@ -13,7 +13,7 @@
 #               they were not counted.
 # benchmark     The name of the benchmark.
 
-compiler ghc 9.14.1
+compiler ghc 9.14.2
 processor AMD Ryzen AI 9 HX 370 w/ Radeon 890M
 
 # group      allocated  instructions  benchmark
