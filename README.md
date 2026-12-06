@@ -1,5 +1,10 @@
 # Lynceus
 
+[![License BSD3](https://img.shields.io/badge/license-BSD3-brightgreen.svg)](https://opensource.org/licenses/BSD-3-Clause)
+[![Hackage](https://img.shields.io/hackage/v/lynceus.svg?style=flat)](https://hackage.haskell.org/package/lynceus)
+[![Stackage Nightly](https://www.stackage.org/package/lynceus/badge/nightly)](https://www.stackage.org/nightly/package/lynceus)
+[![Stackage LTS](https://www.stackage.org/package/lynceus/badge/lts)](https://www.stackage.org/lts/package/lynceus)
+
 * [Quick start](#quick-start)
 * [What is checked](#what-is-checked)
 * [In CI](#in-ci)
