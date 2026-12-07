@@ -10,6 +10,6 @@ on:
 
 jobs:
   ci:
-    uses: mrkkrp/haskell-ci/.github/workflows/haskell-ci.yml@master
+    uses: mrkkrp/haskell-ci/.github/workflows/haskell-ci.yml@extra-ghc-versions
     with:
       run-benchmarks: true
